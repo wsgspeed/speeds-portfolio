@@ -1,0 +1,237 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Shaxi — UI Designer</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&family=Space+Grotesk:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="bg gradient"></div>
+  <canvas id="stars" aria-hidden="true"></canvas>
+  <div class="noise" aria-hidden="true"></div>
+
+  <aside class="sidebar">
+    <a class="brand" href="#">
+      <div class="avatar" aria-hidden="true">S</div>
+      <div class="id">
+        <strong>speed</strong>
+        <span>full-stack developer</span>
+      </div>
+    </a>
+
+    <nav class="nav">
+      <a href="#home" class="active">Home</a>
+      <a href="#projects">Projects</a>
+      <a href="#services">Services</a>
+      <a href="#about">About</a>
+      <a href="#contact">Contact</a>
+      <a target="_blank" rel="noreferrer" href="https://discord.gg/q3S972hc2s">My Discord ↗</a>
+    </nav>
+
+    <div class="sidebar-footer">
+      <button class="btn btn-glass" id="themeToggle" aria-label="Toggle theme">🌙</button>
+      <span class="small">© <span id="year"></span> Speed</span>
+    </div>
+  </aside>
+
+  <main class="content">
+    <section id="home" class="hero card reveal">
+      <div class="status-pill">
+        <span class="dot"></span> Commissions Open!
+      </div>
+
+      <h1>
+        Bring your ideas to <span class="accent">life</span>.
+      </h1>
+
+      <p class="lead">
+        I’m Speed, I work in, Animation, Scripting, and Building. Best at animation and Building though.
+        My work is all about clarity, speed, and delight. I design with accessibility in mind.
+      </p>
+
+      <div class="cta">
+        <a href="#contact" class="btn btn-primary">Contact me</a>
+        <a href="#projects" class="btn btn-ghost">See work</a>
+
+        <div class="clock" aria-live="polite" title="Your local time">
+          <span id="clock">–:– ––</span>
+        </div>
+      </div>
+
+      <ul class="hero-badges">
+        <li class="badge">✨ Micro-interactions</li>
+        <li class="badge">🎮 Game UI</li>
+        <li class="badge">🧪 Usability-first</li>
+        <li class="badge">⚡ Fast handoff</li>
+      </ul>
+    </section>
+    <section id="projects" class="section">
+      <header class="section-head">
+        <h2>Featured work</h2>
+        <a class="link-arrow" href="#" aria-label="All projects">All projects ↗</a>
+      </header>
+
+      <div class="grid projects">
+        <article class="project card tilt reveal">
+          <div class="thumb thumb-a"></div>
+          <div class="project-meta">
+            <h3>NeoHUD — RPG Interface Kit</h3>
+            <p>Inventory, quest logs, modal system & theming. Built for performance.</p>
+            <div class="chips">
+              <span>Figma</span><span>Prototyping</span><span>Design System</span>
+            </div>
+          </div>
+        </article>
+
+    <section id="services" class="section">
+      <header class="section-head">
+        <h2>Services</h2>
+        <p class="muted">From concept to shipping, I’ve got you.</p>
+      </header>
+
+      <div class="grid services">
+        <article class="service card reveal">
+          <h3>Animation, Building, Scripting/h3>
+          <p>Wireframes to high-fidelity with usability baked-in. Component libraries & tokens for scale.</p>
+          <ul class="list">
+            <li>Design systems</li>
+            <li>Responsive web & apps</li>
+            <li>Handoff & specs</li>
+          </ul>
+        </article>
+
+        <article class="service card reveal">
+          <h3>Game UI</h3>
+          <p>Stylized animations, builds, and whatever you need!</p>
+          <ul class="list">
+            <li>Animations</li>
+            <li>Builds</li>
+            <li>Guidelines</li>
+          </ul>
+        </article>
+
+        <article class="service card reveal">
+          <h3>Brand & Visual</h3>
+          <p>Color systems, logo refresh, and launch assets to keep everything cohesive.</p>
+          <ul class="list">
+            <li>Logo & identity</li>
+            <li>Marketing visuals</li>
+            <li>Docs & templates</li>
+          </ul>
+        </article>
+      </div>
+    </section>
+
+    <section id="about" class="section">
+      <header class="section-head">
+        <h2>About</h2>
+      </header>
+      <div class="about card reveal">
+        <p>
+          I care about clarity, speed, and delight. I design with accessibility in mind and ship
+          well-documented files engineers love. When I’m not pushing pixels, I’m prototyping little
+          motion studies to make interfaces feel snappy.
+        </p>
+      </div>
+    </section>
+
+    <section id="contact" class="section">
+      <header class="section-head">
+        <h2>Contact</h2>
+        <p class="muted">Tell me about your project — I’ll reply within 24h.</p>
+      </header>
+
+      <form class="contact card reveal" onsubmit="event.preventDefault(); this.reset(); alert('I will DM you on discord when im ready in contact!');">
+        <div class="row">
+          <label>
+            <span>Name</span>
+            <input required type="text" placeholder="Your name" />
+          </label>
+          <label>
+            <span>Email</span>
+            <input required type="discord" placeholder="discordusername#0000" />
+          </label>
+        </div>
+        <label>
+          <span>Message</span>
+          <textarea required rows="6" placeholder="What are we building?"></textarea>
+        </label>
+        <button class="btn btn-primary">Send message</button>
+      </form>
+
+      <footer class="credits">
+        Made by Speed.
+      </footer>
+    </section>
+  </main>
+
+  <script>
+    const clockEl = document.getElementById('clock');
+    const yearEl = document.getElementById('year');
+    yearEl.textContent = new Date().getFullYear();
+    function updateClock(){
+      const d = new Date();
+      clockEl.textContent = d.toLocaleTimeString([], {hour:'2-digit', minute:'2-digit'});
+    }
+    updateClock(); setInterval(updateClock, 1000);
+
+    const io = new IntersectionObserver((entries)=>{
+      entries.forEach(e => e.isIntersecting && e.target.classList.add('in'));
+    }, {threshold: .15});
+    document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+
+    document.querySelectorAll('.tilt').forEach(card=>{
+      let rAF;
+      card.addEventListener('mousemove', (e)=>{
+        const b = card.getBoundingClientRect();
+        const x = (e.clientX - b.left) / b.width - .5;
+        const y = (e.clientY - b.top) / b.height - .5;
+        cancelAnimationFrame(rAF);
+        rAF = requestAnimationFrame(()=>{
+          card.style.setProperty('--rx', (y * -6).toFixed(2)+'deg');
+          card.style.setProperty('--ry', (x * 10).toFixed(2)+'deg');
+        });
+      });
+      card.addEventListener('mouseleave', ()=>{
+        card.style.setProperty('--rx', '0deg'); card.style.setProperty('--ry', '0deg');
+      });
+    });
+
+    const root = document.documentElement;
+    document.getElementById('themeToggle').addEventListener('click', ()=>{
+      const dark = root.getAttribute('data-theme') !== 'light';
+      root.setAttribute('data-theme', dark ? 'light' : 'dark');
+    });
+
+    (function(){
+      const c = document.getElementById('stars');
+      const ctx = c.getContext('2d');
+      let w, h, stars = [];
+      function resize(){ w = c.width = innerWidth; h = c.height = innerHeight; }
+      function init(){
+        stars = Array.from({length: Math.min(250, Math.floor(w*h/8000))}, ()=>({
+          x: Math.random()*w,
+          y: Math.random()*h,
+          r: Math.random()*1.2+0.2,
+          s: Math.random()*0.6+0.2
+        }));
+      }
+      function draw(){
+        ctx.clearRect(0,0,w,h);
+        for(const s of stars){
+          s.y += s.s; if(s.y > h) s.y = -5;
+          ctx.globalAlpha = 0.5 + Math.sin((s.y+s.x)*0.01)*0.5;
+          ctx.beginPath(); ctx.arc(s.x, s.y, s.r, 0, Math.PI*2); ctx.fill();
+        }
+        requestAnimationFrame(draw);
+      }
+      resize(); init(); draw();
+      addEventListener('resize', ()=>{ resize(); init(); });
+    })();
+  </script>
+</body>
+</html>
